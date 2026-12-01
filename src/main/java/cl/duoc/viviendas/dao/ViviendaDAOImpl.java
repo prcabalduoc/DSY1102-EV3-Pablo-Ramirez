@@ -141,15 +141,15 @@ public class ViviendaDAOImpl implements ViviendaDAO {
         if (vivienda instanceof Departamento dep) {
             ps.setInt(1, TIPO_DEPARTAMENTO);
             ps.setInt(5, dep.getPiso());
-            ps.setBoolean(6, dep.isGastoComunAlDia());
-            ps.setBoolean(7, dep.isEstacionamiento());
-            ps.setNull(8, Types.BOOLEAN);
+            ps.setInt(6, dep.isGastoComunAlDia() ? 1 : 0);
+            ps.setInt(7, dep.isEstacionamiento() ? 1 : 0);
+            ps.setNull(8, Types.NUMERIC);
         } else if (vivienda instanceof Casa casa) {
             ps.setInt(1, TIPO_CASA);
             ps.setNull(5, Types.INTEGER);
-            ps.setNull(6, Types.BOOLEAN);
-            ps.setNull(7, Types.BOOLEAN);
-            ps.setBoolean(8, casa.isPatio());
+            ps.setNull(6, Types.NUMERIC);
+            ps.setNull(7, Types.NUMERIC);
+            ps.setInt(8, casa.isPatio() ? 1 : 0);
         } else {
             throw new IllegalArgumentException("Tipo de vivienda no soportado: " + vivienda.getClass().getName());
         }
