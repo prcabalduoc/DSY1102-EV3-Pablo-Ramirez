@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +68,7 @@ public class ViviendaDAOImpl implements ViviendaDAO {
         }
 
         try (Connection conn = ConexionBD.getConnection();
-                PreparedStatement ps = conn.prepareStatement(SQL_INSERTAR, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement ps = conn.prepareStatement(SQL_INSERTAR, new String[] { "ID" })) {
 
             rellenarParametrosComunesYTipo(ps, vivienda);
             int filas = ps.executeUpdate();
